@@ -1,0 +1,27 @@
+services:
+  api:
+    build:
+      context: .
+      target: runtime
+    image: magma-space-backend:latest
+    container_name: magma-space-backend
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: ${PORT:-4000}
+    ports:
+      # Hanya bind ke localhost; akses publik lewat reverse proxy (Nginx/Caddy) dengan HTTPS.
+      - "127.0.0.1:${PORT:-4000}:${PORT:-4000}"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

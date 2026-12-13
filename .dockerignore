@@ -1,0 +1,27 @@
+# Dependencies (diinstal ulang di dalam image)
+node_modules
+npm-debug.log*
+
+# Rahasia: kredensial dimasukkan lewat env_file saat runtime, bukan di-bake ke image
+.env
+.env.*
+!.env.example
+*-firebase-adminsdk-*.json
+
+# Git, editor, OS
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+
+# Docker
+Dockerfile
+docker-compose*.yml
+.dockerignore
+
+# Dokumentasi & skrip lokal
+README.md
+readme.md
+scripts
+logs
